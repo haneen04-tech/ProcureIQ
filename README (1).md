@@ -14,8 +14,7 @@ January 2024 to 20 April 2026**.
 
 ### 1. Market Intelligence
 
-![ProcureIQ Market Intelligence
-Dashboard](screenshots/Procure_IQ_Dashboard1.webp)
+![Market Intelligence Dashboard](screenshots/Procure_IQ_Dashboard1.png)
 
 Compare historical prices across commodities, districts and markets. The
 report includes median and average price KPIs, a monthly average-price
@@ -24,8 +23,7 @@ average-price markets.
 
 ### 2. Onion Procurement Analysis
 
-![ProcureIQ Onion Procurement
-Dashboard](screenshots/Procure_IQ_Dashboard2.webp)
+![Onion Procurement Dashboard](screenshots/Procure_IQ_Dashboard2.png)
 
 Compare shortlisted onion markets within the selected date range,
 variety and grade. The report presents purchase cost, assumed wastage,
@@ -33,10 +31,6 @@ saleable quantity, wastage-adjusted mandi cost, estimated savings and
 modelled additional-freight headroom.
 
 [Open the Power BI report](dashboard/Procure_IQ_Dashboard_new.pbix)
-
-> The screenshot paths above assume the images are saved in
-> `screenshots/` and the `.pbix` file is saved in `dashboard/`. Adjust
-> the relative paths if your repository uses different locations.
 
 ------------------------------------------------------------------------
 
@@ -261,27 +255,16 @@ forecasting model or claim that historical monthly patterns will repeat.
 
 The SQL scripts implement a star-schema structure.
 
-  -----------------------------------------------------------------------
-  Table                               Role
-  ----------------------------------- -----------------------------------
-  `Staging_Market_Prices`             Imported cleaned source records
-                                      used for validation and
-                                      transformation
+ | Database Object | Role |
+| :--- | :--- |
+| `Staging_Market_Prices` | Imported cleaned source records used for validation and transformation |
+| `Dim_Date` | Date attributes including full date, year, month, month name, and quarter |
+| `Dim_Market` | State, district, and market attributes |
+| `Dim_Commodity` | Commodity code, commodity, variety, and grade |
+| `Fact_Market_Prices` | Minimum, maximum, and modal prices with date, market, and commodity keys, plus the potential-outlier flag |
+| `vw_Onion_Procurement_Comparison` | Analytical view ranking 2025 eligible onion markets (`>= 30` days) using `PERCENTILE_CONT`, `ROW_NUMBER`, and `LEAD` to compute wastage-adjusted cost, savings, and break-even extra freight |
+| `vw_Onion_Daily_Prices` | Analytical view aggregating daily onion modal prices by market and date for price-dispersion (`CV%`) calculations in Power BI |
 
-  `Dim_Date`                          Date attributes including full
-                                      date, year, month, month name and
-                                      quarter
-
-  `Dim_Market`                        State, district and market
-                                      attributes
-
-  `Dim_Commodity`                     Commodity code, commodity, variety
-                                      and grade
-
-  `Fact_Market_Prices`                Minimum, maximum and modal prices
-                                      with date, market and commodity
-                                      keys, plus the potential-outlier
-                                      flag
   -----------------------------------------------------------------------
 
 The fact table uses foreign keys to connect to the three dimensions and
