@@ -1,0 +1,6 @@
+Original_Row_Index,State,District,Market,Commodity,Variety,Grade,Arrival_Date,Min_Price,Max_Price,Modal_Price,Commodity_Code
+28276,Maharashtra,Nashik,Kalvan,Onion,Red,FAQ,2024-12-23,917588483.0,917588483.0,917588483.0,23
+27629,Maharashtra,Ratnagiri,Ratnagiri (Nachane),Tomato,Other,FAQ,2024-10-14,40000.0,50000.0,45000.0,78
+64490,Maharashtra,Pune,Junnar (Alephata),Onion,Other,Local,2025-08-19,10000.0,55000.0,25000.0,23
+20449,Maharashtra,Pune,Pune,Potato,Local,FAQ,2024-02-18,14000.0,18000.0,16000.0,24
+54591,Maharashtra,Nagpur,Ramtek,Tomato,Other,Local,2025-04-16,6.0,8.0,7.0,78
